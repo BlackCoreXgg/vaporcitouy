@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaporcitoUy | Catálogo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:linear-gradient(180deg,#f3eefe,#eaf6ff);color:#222}
+
+/* +18 */
+#ageModal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:999}
+.age-box{background:#fff;padding:34px;border-radius:28px;text-align:center;max-width:320px}
+.age-box button{margin:10px;padding:12px 26px;border:none;border-radius:999px;cursor:pointer;font-weight:600}
+.age-yes{background:#111;color:#fff}.age-no{background:#eee}
+
+/* HEADER */
+header{
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(12px);
+padding:18px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+header h1{font-size:1.6rem;font-weight:600}
+.top-links{display:flex;gap:18px}
+
+/* LAYOUT */
+.main{display:flex;max-width:1300px;margin:auto}
+
+/* SIDEBAR */
+.sidebar{
+width:240px;
+padding:28px;
+display:flex;
+flex-direction:column;
+gap:22px
+}
+.sidebar h4{font-size:.75rem;font-weight:600;color:#666}
+.sidebar select,.sidebar a{
+height:46px;
+border:none;
+border-radius:999px;
+background:rgba(255,255,255,.9);
+box-shadow:0 8px 18px rgba(0,0,0,.1);
+display:flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+color:#111;
+font-size:.85rem
+}
+
+/* CONTENT */
+.container{flex:1;padding:36px}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:44px
+}
+
+/* PRODUCT */
+.product{
+padding:28px 24px;
+border-radius:44px;
+background:
+radial-gradient(circle at top left,rgba(255,180,215,.7),transparent 60%),
+radial-gradient(circle at bottom right,rgba(170,215,255,.7),transparent 60%);
+filter:drop-shadow(0 24px 38px rgba(0,0,0,.15))
+}
+.product img{
+width:100%;
+height:180px;
+object-fit:contain;
+margin-bottom:16px;
+filter:drop-shadow(0 18px 26px rgba(0,0,0,.3))
+}
+.product h3{font-size:.95rem;font-weight:500;margin-bottom:6px}
+.price{font-size:.85rem;margin-bottom:10px;font-weight:600}
+details summary{cursor:pointer;font-size:.8rem;font-weight:600}
+details p{margin-top:10px;font-size:.8rem;line-height:1.4}
+
+/* FOOTER */
+footer{text-align:center;padding:28px;font-size:.8rem;color:#777}
+</style>
+</head>
+
+<body>
+
+<!-- +18 -->
+<div id="ageModal">
+  <div class="age-box">
+    <h2>🔞 Acceso restringido</h2>
+    <p>¿Sos mayor de 18 años?</p>
+    <button class="age-yes" onclick="okAge()">Sí</button>
+    <button class="age-no" onclick="noAge()">No</button>
+  </div>
+</div>
+
+<header>
+  <h1>VaporcitoUy</h1>
+  <div class="top-links">
+    <a onclick="alert('VaporcitoUy · Tienda uruguaya de vapes descartables')">Nosotros</a>
+    <a onclick="alert('Prohibida la venta a menores de 18 años')">Términos</a>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h4>Marca</h4>
+  <select onchange="filterProducts(this.value)">
+    <option value="all">Todas</option>
+    <option value="elfbar">Elfbar</option>
+    <option value="ignite">Ignite</option>
+    <option value="legendzero">Legend Zero</option>
+    <option value="legacy30k">Bali Legacy 30K</option>
+  </select>
+
+  <h4>Contacto</h4>
+  <a href="https://www.instagram.com/vaporcitouy" target="_blank">Instagram</a>
+  <a href="https://wa.me/59892359460" target="_blank">WhatsApp</a>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+<div class="products">
+
+<!-- ELF BAR -->
+<div class="product" data-brand="elfbar">
+<img src="https://static.wixstatic.com/media/5295d6_9c1e3a17a6194310a64cd4f64285bfd6~mv2.webp">
+<h3>Elfbar BC Touch 10k · Mango Naranja Guayaba</h3>
+<p class="price">$UYU 1.200</p>
+</div>
+
+<div class="product" data-brand="elfbar">
+<img src="https://static.wixstatic.com/media/5295d6_40104295a728462bb68c5ecf2edc7a94~mv2.webp">
+<h3>Elfbar BC Touch 10k · Coco Banana</h3>
+<p class="price">$UYU 1.200</p>
+</div>
+
+<div class="product" data-brand="elfbar">
+<img src="https://static.wixstatic.com/media/5295d6_5900777b33df44ff903e89d6cd45b9f8~mv2.webp">
+<h3>Elfbar BC Touch 10k · Dragon Fruit Mix</h3>
+<p class="price">$UYU 1.200</p>
+</div>
+
+<!-- IGNITE -->
+<div class="product" data-brand="ignite">
+<img src="https://static.wixstatic.com/media/5295d6_feb3925e53a241c7b893f1b38d59c137~mv2.webp">
+<h3>Ignite V150 PRO · Tabaco</h3>
+<p class="price">$UYU 1.450</p>
+</div>
+
+<!-- LEGEND ZERO 12K -->
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/black-ice.png">
+<h3>Black Ice – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/watermelon-bubblegum-1.png">
+<h3>Watermelon Bubblegum – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/veryberry-300x300.png">
+<h3>Very Berry – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/strawberry-watermelon111-300x300.png">
+<h3>Strawberry Watermelon – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/strawberry-banana1.png">
+<h3>Strawberry Banana – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/peach-mango-watermeleon111.png">
+<h3>Peach Mango Watermelon – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/miami-mint1111.png">
+<h3>Miami Mint – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/lush-ice1111.png">
+<h3>Lush Ice – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/ice-mint1111.png">
+<h3>Mint Ice – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<div class="product" data-brand="legendzero">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/08/grape-ice1111.png">
+<h3>Grape Ice – Legend Zero</h3>
+<p class="price">$UYU 1.390 • 12.000 puffs</p>
+</div>
+
+<!-- BALI LEGACY 30K -->
+<div class="product" data-brand="legacy30k">
+<img src="https://vapos.uy/wp-content/uploads/2024/11/Strawberry-Watermelon.webp">
+<h3>Strawberry Watermelon – Bali Legacy</h3>
+<p class="price">$UYU 1.200 • 30.000 puffs</p>
+<details><summary>Ver más</summary><p>
+Nuestro dispositivo más potente hasta el momento, el <strong>Bali Legacy</strong>.
+Con nuevas características como pantalla LED para comprobar la batería y el aceite,
+recargable y lo mejor de todo: <strong>30.000 puffs</strong>.
+</p></details>
+</div>
+
+<div class="product" data-brand="legacy30k">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/10/Lemon-Mint-300x300.png">
+<h3>Green Apple – Bali Legacy</h3>
+<p class="price">$UYU 1.200 • 30.000 puffs</p>
+<details><summary>Ver más</summary><p>
+Nuestro dispositivo más potente hasta el momento, el <strong>Bali Legacy</strong>.
+Pantalla LED, recargable y <strong>30.000 puffs</strong>.
+</p></details>
+</div>
+
+<div class="product" data-brand="legacy30k">
+<img src="https://vapos.uy/wp-content/uploads/2024/11/Tropical-Rainbow-Blast.webp">
+<h3>Tropical Rainbow Blast – Bali Legacy</h3>
+<p class="price">$UYU 1.200 • 30.000 puffs</p>
+<details><summary>Ver más</summary><p>
+Nuestro dispositivo más potente hasta el momento, el <strong>Bali Legacy</strong>.
+Pantalla LED, recargable y <strong>30.000 puffs</strong>.
+</p></details>
+</div>
+
+<div class="product" data-brand="legacy30k">
+<img src="https://vapesxmayor.uy/wp-content/uploads/2024/10/Strawberry-Banana.png">
+<h3>Strawberry Banana – Bali Legacy</h3>
+<p class="price">$UYU 1.200 • 30.000 puffs</p>
+<details><summary>Ver más</summary><p>
+Nuestro dispositivo más potente hasta el momento, el <strong>Bali Legacy</strong>.
+Pantalla LED, recargable y <strong>30.000 puffs</strong>.
+</p></details>
+</div>
+
+<div class="product" data-brand="legacy30k">
+<img src="https://vapos.uy/wp-content/uploads/2024/11/Grape-Ice-600x844.webp">
+<h3>Grape Ice – Bali Legacy</h3>
+<p class="price">$UYU 1.200 • 30.000 puffs</p>
+<details><summary>Ver más</summary><p>
+Nuestro dispositivo más potente hasta el momento, el <strong>Bali Legacy</strong>.
+Pantalla LED, recargable y <strong>30.000 puffs</strong>.
+</p></details>
+</div>
+
+</div>
+</div>
+</div>
+
+<footer>
+Términos y Condiciones – Vaporcito UY
+
+Al realizar una compra en Vaporcito UY, el cliente acepta los siguientes términos y condiciones:
+
+1. Edad mínima
+
+Los productos comercializados por Vaporcito UY están destinados exclusivamente a personas mayores de 18 años. Al comprar, el cliente declara ser mayor de edad. Vaporcito UY se reserva el derecho de cancelar pedidos si existen dudas sobre la edad del comprador.
+
+2. Productos
+
+Vaporcito UY comercializa dispositivos de vapeo y accesorios.
+Los sabores, modelos y disponibilidad pueden variar sin previo aviso. Las imágenes son ilustrativas y pueden presentar leves diferencias con el producto real.
+
+3. Uso del producto
+
+Los productos vendidos son de uso personal. Vaporcito UY no se responsabiliza por el uso indebido de los mismos ni por daños derivados de un uso incorrecto o fuera de las recomendaciones del fabricante.
+
+4. Pedidos y pagos
+
+Los pedidos se confirman una vez acreditado el pago.
+
+Los precios están expresados en pesos uruguayos (UYU) y pueden cambiar sin previo aviso.
+
+Vaporcito UY se reserva el derecho de rechazar o cancelar pedidos por falta de stock, errores de precio o datos incorrectos.
+
+5. Envíos
+
+Los envíos se realizan a la dirección indicada por el cliente.
+
+Vaporcito UY no se responsabiliza por demoras atribuibles a terceros (cadetería, correo, etc.).
+
+Es responsabilidad del cliente brindar datos correctos para el envío.
+
+6. Cambios y devoluciones
+
+Solo se aceptan cambios por fallas de fábrica, dentro de las 24 horas de recibido el producto.
+
+El producto debe estar sin uso y en su empaque original.
+
+No se aceptan devoluciones por mal uso, desgaste normal o preferencia personal.
+
+7. Garantía
+
+Algunos productos cuentan con garantía limitada del fabricante. La garantía no cubre golpes, humedad, manipulación indebida ni uso incorrecto.
+
+8. Responsabilidad
+
+Vaporcito UY no se hace responsable por efectos derivados del uso de los productos. La compra y uso son responsabilidad exclusiva del cliente.
+
+9. Modificaciones
+
+Vaporcito UY se reserva el derecho de modificar estos términos y condiciones en cualquier momento sin previo aviso.
+</footer>
+
+<script>
+function okAge(){localStorage.setItem("ageOK",true);document.getElementById("ageModal").style.display="none"}
+function noAge(){window.location.href="https://google.com"}
+if(localStorage.getItem("ageOK"))document.getElementById("ageModal").style.display="none";
+function filterProducts(b){
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=(b==='all'||p.dataset.brand===b)?'block':'none'
+})
+}
+</script>
+
+</body>
+</html>
